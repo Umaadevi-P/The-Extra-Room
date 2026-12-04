@@ -1,0 +1,23 @@
+[
+  { "eval": "(async () => { const P = await import('/js/progressionManager.js'); const S = await import('/js/saveSystem.js'); const R = await import('/js/levelRegistry.js'); const s = P.createInitialState(); const L = R.getLevel(2); s.currentLevel = 2; s.currentFloor = 0; s.collectedKeys[0] = true; s.completedLevels.add(1); s.playerPos = { ...L.startPosition, y: 0 }; localStorage.setItem('extraRoom.prologueSeen', '1'); return S.save(s); })()" },
+  { "eval": "location.reload()" },
+  { "wait": 3500 },
+  { "key": "Enter" },
+  { "wait": 1000 },
+  { "eval": "document.querySelector('[data-id=continue]').click()" },
+  { "wait": 3500 },
+  { "eval": "(() => { const b = document.querySelector('.cs-close'); if (b) b.click(); const lg = document.getElementById('fp-lowgfx'); if (lg) lg.remove(); return window.__game.game.level.id; })()" },
+  { "eval": "(() => { const g = window.__game.game, L = g.level; const rooms = L.floors[0].rooms.filter((r) => !r.corridor && r.interactables.length >= 4).slice(0, 3); window.__rooms = rooms.map((r) => ({ id: r.id, theme: r.theme, b: r.bounds })); return window.__rooms.map((r) => r.id + ':' + r.theme); })()" },
+  { "eval": "(() => { const r = window.__rooms[0], cam = window.__game.renderer.camera, g = window.__game.game; cam.position.set(r.b.x0 + 0.8, 1.65, (r.b.z0 + r.b.z1) / 2); g.controls.setHeading(-Math.PI / 2 - 0.5, -0.18); return r.id; })()" },
+  { "wait": 900 },
+  { "shot": "l2-room-a" },
+  { "eval": "(() => { const r = window.__rooms[0], cam = window.__game.renderer.camera, g = window.__game.game; cam.position.set(r.b.x1 - 0.8, 1.65, (r.b.z0 + r.b.z1) / 2); g.controls.setHeading(Math.PI / 2 - 0.5, -0.18); return r.id; })()" },
+  { "wait": 900 },
+  { "shot": "l2-room-b" },
+  { "eval": "(() => { const r = window.__rooms[1], cam = window.__game.renderer.camera, g = window.__game.game; cam.position.set(r.b.x0 + 0.8, 1.65, (r.b.z0 + r.b.z1) / 2); g.controls.setHeading(-Math.PI / 2 - 0.5, -0.18); return r.id; })()" },
+  { "wait": 900 },
+  { "shot": "l2-room-c" },
+  { "eval": "(() => { const r = window.__rooms[2], cam = window.__game.renderer.camera, g = window.__game.game; cam.position.set(r.b.x1 - 0.8, 1.65, (r.b.z0 + r.b.z1) / 2); g.controls.setHeading(Math.PI / 2 - 0.5, -0.18); return r.id; })()" },
+  { "wait": 900 },
+  { "shot": "l2-room-d" }
+]

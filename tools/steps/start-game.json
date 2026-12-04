@@ -1,0 +1,12 @@
+[
+  { "eval": "localStorage.setItem('extraRoom.prologueSeen','1')" },
+  { "key": "Enter" },
+  { "wait": 1200 },
+  { "eval": "document.querySelector('[data-id=new]').click()" },
+  { "wait": 4000 },
+  { "expect": "!!window.__game && !!window.__game.game" },
+  { "expect": "!document.getElementById('fp-title')" },
+  { "shot": "level1-start" },
+  { "hold": "KeyW", "ms": 1200 },
+  { "shot": "level1-walk" }
+]

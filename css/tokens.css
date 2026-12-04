@@ -1,0 +1,53 @@
+/* THE EXTRA ROOM: design tokens. One source for colour, type, spacing and motion.
+   Identity: the building's own records system (brass, ink, blueprint cyan, faded rose), warmed by a single gold light.
+   Everything in style.css and ui.css reads from here, so a look change is a change to this file. */
+:root {
+  /* ---- colour ---- */
+  --ink: #120a1f;          /* deepest background */
+  --ink-2: #1c1230;
+  --ink-3: #2a1c44;
+  --cream: #f4e8d0;        /* primary text on dark */
+  --paper: #efe3c8;        /* cards that are "paper" in the world */
+  --brass: #e8cf8a;        /* secondary accent and borders */
+  --gold: #ffd36a;         /* the one highlight: targets, current step, key */
+  --rose: #e8706a;         /* danger, strikes, Mother */
+  --cyan: #6fe6ff;         /* plan, survey, technical */
+  --blue: #10304a;
+  --line: rgba(232, 207, 138, 0.35);
+  --line-soft: rgba(232, 207, 138, 0.16);
+  --veil: rgba(14, 8, 26, 0.72);          /* translucent panel over the world */
+  --veil-strong: rgba(10, 6, 18, 0.9);
+
+  /* ---- type: Fraunces (display), Barlow Condensed (labels, like a records stencil), Newsreader (reading), Plex Mono (data) ---- */
+  --display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --label: 'Barlow Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+  --body: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --mono: 'IBM Plex Mono', 'Consolas', ui-monospace, monospace;
+  /* notebook handwriting set */
+  --hand: 'Gaegu', 'Caveat', 'Segoe Script', cursive;
+  --type: 'Special Elite', 'Courier New', monospace;
+  --marker: 'Permanent Marker', 'Segoe Print', cursive;
+
+  /* type scale (fluid between a small laptop and a large monitor) */
+  --fs-xs: 0.6875rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 1rem;
+  --fs-lg: clamp(1.125rem, 1.1vw + 0.8rem, 1.4rem);
+  --fs-xl: clamp(1.6rem, 2vw + 1rem, 2.4rem);
+  --fs-hero: clamp(3rem, 8vw, 7.5rem);
+  --track-label: 0.22em;   /* letter spacing for uppercase labels */
+
+  /* ---- spacing (4 px base) ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 72px;
+
+  /* ---- layers ---- */
+  --z-hud: 5; --z-panel: 20; --z-overlay: 30; --z-cinematic: 40; --z-fade: 50;
+
+  /* ---- motion ---- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-soft: cubic-bezier(0.4, 0.1, 0.2, 1);
+  --t-fast: 0.18s; --t-mid: 0.35s; --t-slow: 0.9s;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0.01s; --t-mid: 0.01s; --t-slow: 0.01s; }
+}

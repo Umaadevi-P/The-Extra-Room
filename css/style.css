@@ -1,0 +1,40 @@
+/* THE EXTRA ROOM: base layer. Reset, page, and the shared components (buttons, toggles, sliders, panels).
+   Colours, type, spacing and motion come from css/tokens.css. Screen-specific styling lives in css/ui.css. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--ink); color: var(--cream); overflow: hidden; font-family: var(--body); -webkit-font-smoothing: antialiased; touch-action: none; user-select: none; }
+#app { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(120% 120% at 50% 40%, #241338 0%, #0d0716 100%); }
+canvas { display: block; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hidden { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+kbd { font-family: var(--mono); font-size: 0.72em; padding: 0.15em 0.5em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; background: rgba(255, 255, 255, 0.06); color: var(--cream); letter-spacing: 0.04em; margin: 0 0.15em; }
+svg { width: 22px; height: 22px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------ panels (the notebook sits on one) */
+.panel { position: absolute; inset: 0; z-index: var(--z-panel); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity var(--t-mid) ease; background: rgba(8, 4, 16, 0.58); backdrop-filter: blur(3px); }
+.panel.in { opacity: 1; }
+
+/* ------------------------------------------------------------ buttons */
+.btn { position: relative; padding: 13px 26px; background: rgba(18, 10, 31, 0.7); border: 1px solid var(--brass); color: var(--cream); font: 600 var(--fs-md) var(--label); letter-spacing: var(--track-label); text-transform: uppercase; overflow: hidden; transition: color var(--t-mid); isolation: isolate; }
+.btn::before { content: ''; position: absolute; inset: 0; background: var(--gold); transform: translateX(-101%); transition: transform 0.4s var(--ease-out); z-index: -1; }
+.btn:hover, .btn:focus-visible { color: var(--ink); }
+.btn:hover::before, .btn:focus-visible::before { transform: none; }
+.btn.big { padding: 16px 40px; font-size: 1.1rem; }
+.btn.danger { border-color: #d46a6a; color: #f5b5b5; margin-top: var(--sp-4); }
+.btn.danger::before { background: #d46a6a; }
+.ghost { display: inline-flex; align-items: center; gap: var(--sp-2); padding: 8px 14px; background: transparent; border: 1px solid var(--line); color: var(--cream); font: 600 var(--fs-sm) var(--label); letter-spacing: var(--track-label); text-transform: uppercase; transition: border-color var(--t-mid), color var(--t-mid), background var(--t-mid); }
+.ghost:hover { border-color: var(--gold); color: var(--gold); background: rgba(255, 211, 106, 0.08); }
+.ghost.icon { padding: 6px; }
+.ghost svg { width: 16px; height: 16px; }
+
+/* ------------------------------------------------------------ settings controls */
+input[type=range] { -webkit-appearance: none; appearance: none; width: 200px; height: 2px; background: var(--line); outline-offset: 8px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: var(--gold); transform: rotate(45deg); border: 0; cursor: pointer; }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; background: var(--gold); border-radius: 0; border: 0; transform: rotate(45deg); }
+.toggle { width: 52px; height: 24px; padding: 0; background: transparent; border: 1px solid var(--brass); position: relative; }
+.toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: rgba(244, 232, 208, 0.45); transition: transform var(--t-mid), background var(--t-mid); }
+.toggle[aria-checked=true]::after { transform: translateX(28px); background: var(--gold); }

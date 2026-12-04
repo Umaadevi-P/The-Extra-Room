@@ -1,0 +1,21 @@
+[
+  { "eval": "(async () => { const P = await import('/js/progressionManager.js'); const S = await import('/js/saveSystem.js'); const R = await import('/js/levelRegistry.js'); const s = P.createInitialState(); const L = R.getLevel(4); s.currentLevel = 4; s.currentFloor = 0; s.collectedKeys = [true, true, true, false, false]; [1, 2, 3].forEach((n) => s.completedLevels.add(n)); s.playerPos = { ...L.startPosition, y: 0 }; s.completedObjectives.add('briefed:4'); localStorage.setItem('extraRoom.prologueSeen', '1'); return S.save(s); })()" },
+  { "eval": "location.reload()" },
+  { "eval": "new Promise((res) => { const t0 = Date.now(); const tick = () => { if (document.querySelector('.fp-home')) res(true); else if (Date.now() - t0 > 20000) res(false); else setTimeout(tick, 200); }; tick(); })" },
+  { "wait": 1500 },
+  { "key": "Enter" },
+  { "eval": "new Promise((res) => { const t0 = Date.now(); const tick = () => { const b = document.querySelector('[data-id=continue]'); if (b) { b.click(); res(true); } else if (Date.now() - t0 > 15000) res(false); else setTimeout(tick, 200); }; tick(); })" },
+  { "wait": 4000 },
+  { "eval": "(() => { const b = document.querySelector('.cs-close'); if (b) b.click(); return window.__game.game.level.id; })()" },
+  { "wait": 500 },
+  { "eval": "(() => { const g = window.__game.game; const hall = g.level.floors[0].rooms.find((r) => r.corridor).bounds; const cam = window.__game.renderer.camera; cam.position.set(hall.x1 - 3, 1.65, (hall.z0 + hall.z1) / 2); g.controls.setHeading(Math.PI / 2, -0.05); return hall; })()" },
+  { "eval": "window.__game.game.debugPatrol && window.__game.game.debugPatrol('force')" },
+  { "wait": 3000 },
+  { "shot": "patrol-warning" },
+  { "wait": 6000 },
+  { "shot": "patrol-walking" },
+  { "wait": 4000 },
+  { "shot": "patrol-later" },
+  { "eval": "window.__game.game.debugPatrol && window.__game.game.debugPatrol('state')" },
+  { "eval": "JSON.stringify(window.__game.game.getState().stats)" }
+]

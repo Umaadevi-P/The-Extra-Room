@@ -1,0 +1,19 @@
+[
+  { "eval": "(async () => { const T = await import('three'); const M = await import('/js/engine/objectMeshes.js'); const Cat = await import('/js/data/objectCatalogue.js'); const S = await import('/js/engine/inspectStage.js'); const W = 1280, H = 720; const stage = S.createInspectStage(T, { width: W, height: H, background: 0x241a2e, spin: false }); stage.canvas.style.cssText = 'position:fixed;inset:0;width:1280px;height:720px;z-index:9999'; document.body.appendChild(stage.canvas); window.__stage = stage; window.__T = T; window.__M = M; window.__Cat = Cat; return true; })()" },
+  { "eval": "(() => { window.__showRow = (kinds, opts = {}) => { const T = window.__T, M = window.__M, Cat = window.__Cat; const g = new T.Group(); const titles = { notice: 'Census notice', plan_frame: 'Evacuation plan', menu_board: 'Ward board', clipboard: 'Bed chart', hook_board: 'Key board', garment: 'Hung uniforms', bell_pull: 'Pull red bell', suitcase: 'Open suitcase', jars: 'Labelled jar', calendar: 'Wall calendar', door_plate: 'Door plaque' }; const type = (k) => ({ claim_plaque: 'claim', key_box: 'keyMechanism', service_door: 'passage', drawers: 'drawer', light_switch: 'switch', lamp: 'switch', call_button: 'switch', dial: 'switch', bell_pull: 'switch', puzzle_clock: 'switch' })[k] || 'examinable'; const t2 = { light_switch: '', lamp: 'Toggle desk lamp', call_button: 'Ring bed 1', dial: 'Turn tables dial', puzzle_clock: 'Turn left clock' }; const tell = { wall_panel: 'hollow', air_vent: 'hum', keepsake: 'object' }; let x = 0; for (const k of kinds) { const def = { objectKind: k, id: 'g_' + k, type: tell[k] ? 'tell' : type(k), tell: tell[k], title: t2[k] !== undefined ? t2[k] : (titles[k] || Cat.OBJECT_KINDS[k].label) }; const o = M.buildInspectObject(T, def, { texCache: new Map() }); if (!o) continue; const box = new T.Box3().setFromObject(o); const size = box.getSize(new T.Vector3()); o.position.x = x + size.x / 2 - (box.min.x + box.max.x) / 2 + (box.min.x + box.max.x) / 2 * 0; o.position.y = -box.min.y; x += size.x + 0.18; g.add(o); } g.rotation.y = opts.yaw || 0; window.__stage.show(g); window.__stage.camera.position.multiplyScalar(opts.zoom || 0.9); window.__stage.renderOnce(); return kinds.length; }; return true; })()" },
+  { "eval": "window.__showRow(['wall_clock','puzzle_clock','clock_faces','thermometer','gauge','wall_panel','air_vent','door_plate','claim_plaque','light_switch','call_button','dial'], { yaw: -0.25 })" },
+  { "wait": 400 },
+  { "shot": "gallery-1-wall" },
+  { "eval": "window.__showRow(['notice','plan_frame','calendar','clipboard','menu_board','portrait','mirror','hook_board','bell_pull','service_door'], { yaw: -0.25 })" },
+  { "wait": 400 },
+  { "shot": "gallery-2-wall" },
+  { "eval": "window.__showRow(['ledger','letter','diary','papers','slip','spike','card_tent','tags','photo_frame','frame_down','keepsake','key_box','lamp'], { yaw: -0.3 })" },
+  { "wait": 400 },
+  { "shot": "gallery-3-table" },
+  { "eval": "window.__showRow(['jars','plant','globe','gramophone','inkwell','slate','sheet_music','tray','place_setting','garment','rope','chute'], { yaw: -0.3 })" },
+  { "wait": 400 },
+  { "shot": "gallery-4-mixed" },
+  { "eval": "window.__showRow(['drawers','suitcase','trunk','boots','easel','stone_rim','tall_clock'], { yaw: -0.35 })" },
+  { "wait": 400 },
+  { "shot": "gallery-5-floor" }
+]

@@ -1,0 +1,22 @@
+[
+  { "eval": "localStorage.setItem('extraRoom.prologueSeen','1'); localStorage.setItem('extraRoom.settings', JSON.stringify({ quality: 'high', hintSeen: true }))" },
+  { "key": "Enter" },
+  { "wait": 1000 },
+  { "eval": "document.querySelector('[data-id=new]').click()" },
+  { "wait": 3500 },
+  { "eval": "(() => { const b = document.querySelector('.cs-close'); if (b) b.click(); return !!b; })()" },
+  { "wait": 600 },
+  { "eval": "(() => { window.__look = (x, z, yaw, pitch) => { const g = window.__game.game; window.__game.renderer.camera.position.set(x, 1.65, z); g.controls.setHeading(yaw, pitch); }; window.__look(4, 4.5, 0, -0.2); return 'ok'; })()" },
+  { "wait": 900 },
+  { "shot": "objects-dir-0" },
+  { "eval": "window.__look(4, 4.5, Math.PI / 2, -0.2)" },
+  { "wait": 900 },
+  { "shot": "objects-dir-1" },
+  { "eval": "window.__look(4, 4.5, Math.PI, -0.2)" },
+  { "wait": 900 },
+  { "shot": "objects-dir-2" },
+  { "eval": "window.__look(4, 4.5, -Math.PI / 2, -0.2)" },
+  { "wait": 900 },
+  { "shot": "objects-dir-3" },
+  { "eval": "(() => { const r = window.__game.renderer; return { calls: r.gl.info.render.calls, triangles: r.gl.info.render.triangles }; })()" }
+]

@@ -1,0 +1,5 @@
+[
+  { "eval": "new Promise((res) => { const t0 = Date.now(); const tick = () => { if (document.querySelector('.fp-home')) res(true); else if (Date.now() - t0 > 20000) res(false); else setTimeout(tick, 200); }; tick(); })" },
+  { "wait": 1500 },
+  { "eval": "new Promise((res) => { const r = window.__renderer; const out = []; let n = 0; const off = r.onFrame(() => { out.push(r.lastDrawCalls()); if (++n > 60) { off(); res({ max: Math.max(...out), min: Math.min(...out) }); } }); })" }
+]

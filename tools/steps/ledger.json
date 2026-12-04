@@ -1,0 +1,14 @@
+[
+  { "eval": "localStorage.setItem('extraRoom.prologueSeen','1')" },
+  { "key": "Enter" },
+  { "eval": "new Promise((res) => { const t0 = Date.now(); const tick = () => { const b = document.querySelector('[data-id=new]'); if (b) { b.click(); res(true); } else if (Date.now() - t0 > 15000) res(false); else setTimeout(tick, 200); }; tick(); })" },
+  { "eval": "new Promise((res) => { const t0 = Date.now(); const tick = () => { const b = document.querySelector('.cs-close'); if (b) { b.click(); res(true); } else if (Date.now() - t0 > 20000) res(false); else setTimeout(tick, 200); }; tick(); })" },
+  { "wait": 600 },
+  { "eval": "(() => { const g = window.__game.game; const s = g.getState(); s.exploredRooms.add(g.level.extraRoomId); return [...s.exploredRooms].length; })()" },
+  { "key": "N" },
+  { "wait": 1400 },
+  { "eval": "(() => { const t = [...document.querySelectorAll('#nb-tabs button')].find((b) => /ledger/i.test(b.textContent)); if (t) t.click(); return !!t; })()" },
+  { "wait": 1400 },
+  { "expect": "[...document.querySelectorAll('#nb-tabs button')].some((b) => /ledger/i.test(b.textContent))" },
+  { "shot": "notebook-ledger" }
+]

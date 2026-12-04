@@ -1,0 +1,14 @@
+{
+  "name": "the-extra-room",
+  "version": "1.0.0",
+  "description": "The Extra Room - a browser-based psychological horror game. Static site, no build step.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node tools/validate.mjs",
+    "test:unit": "node --test \"tools/*.test.mjs\"",
+    "report": "node tools/report.mjs",
+    "smoke": "node tools/smokeAll.mjs"
+  }
+}

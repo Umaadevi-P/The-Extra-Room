@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#120a1f">
+<meta name="color-scheme" content="dark">
+<title>The Extra Room</title>
+<meta name="description" content="A first-person mystery about a building, its plan, and the one room that was never drawn on it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Caveat:wght@500&family=Gaegu:wght@400;700&family=Special+Elite&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120a1f'/%3E%3Cpath d='M6 24V10l10-5 10 5v14z' fill='none' stroke='%23ffd36a' stroke-width='1.6'/%3E%3Crect x='19' y='15' width='5' height='9' fill='%23ffd36a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-plan" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-survey" viewBox="0 0 24 24"><path d="M4 8h16v8H4z M8 8v4 M12 8v3 M16 8v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 40 16"><circle cx="8" cy="8" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><path d="M13.4 8H36 M28 8v5 M33 8v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-marker" viewBox="0 0 24 24"><path d="M5 18l2-3 8-8 3 3-8 8z M4 21h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14 M12 6v13 M9 19h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9 4h6v6l3 3v3H6v-3l3-3z M5 20h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M4 15l8-9 7 6-6 7H8z M12.5 19H20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5 M4 12h10a6 6 0 010 8h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14 M9 7V4h6v3 M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <canvas id="gl" aria-label="3D game view"></canvas>
+
+  <!-- The notebook. Drawn and driven by js/notebook.js; everything else (title, HUD, menus, views) is created by its own module. -->
+  <section id="notebook" class="panel hidden" aria-label="Notebook">
+    <div class="nb-desk">
+      <div class="nb-book">
+        <div class="nb-spiral"></div>
+        <div class="nb-page" id="nb-page">
+          <canvas id="nb-bg"></canvas>
+          <canvas id="nb-ink"></canvas>
+          <input id="nb-input" class="hidden" type="text" maxlength="90" autocomplete="off" spellcheck="false" aria-label="Write a note">
+          <i id="nb-probe"></i>
+          <div id="nb-guess" class="hidden" role="group" aria-label="Your guess"><span>My guess</span><button data-g="h">Human</button><button data-g="?">Unsure</button><button data-g="m">Machine</button></div>
+          <i class="washi"></i>
+        </div>
+        <nav class="nb-tabs" id="nb-tabs"></nav>
+        <div class="nb-pager"><button id="nb-prev" aria-label="Previous page">&lsaquo;</button><span id="nb-pageno">1 / 1</span><button id="nb-next" aria-label="Next page">&rsaquo;</button></div>
+      </div>
+      <div class="nb-case" id="nb-case"></div>
+      <button class="ghost nb-close" id="nb-close"><svg><use href="#i-close"/></svg>Close <kbd>N</kbd></button>
+    </div>
+    <div id="nb-pen" aria-hidden="true">
+      <div class="pen-rot">
+        <svg class="pen-g g-pen" viewBox="0 0 320 60" width="320" height="60"><defs><linearGradient id="pbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e0"/><stop offset=".5" stop-color="#f1dfb6"/><stop offset="1" stop-color="#b79d6a"/></linearGradient><linearGradient id="pgrip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a58"/><stop offset="1" stop-color="#1c1c26"/></linearGradient></defs>
+          <path d="M3 30 L44 22 L44 38 Z" fill="#d7dae0" stroke="#6b7078" stroke-width="1"/><path d="M3 30 L24 26 L24 34 Z" fill="var(--ink)"/>
+          <rect x="44" y="20" width="48" height="20" rx="4" fill="url(#pgrip)"/>
+          <rect x="92" y="17" width="156" height="26" rx="10" fill="url(#pbody)" stroke="#8a7650" stroke-width="1"/>
+          <rect x="104" y="17" width="12" height="26" fill="var(--ink)"/>
+          <rect x="130" y="22" width="106" height="6" rx="3" fill="rgba(255,255,255,.55)"/>
+          <path d="M150 17 h92 v-6 h-92 z" fill="#c9a24b"/>
+          <rect x="248" y="21" width="62" height="18" rx="9" fill="#c9a24b" stroke="#8a6a2a"/></svg>
+        <svg class="pen-g g-eraser" viewBox="0 0 320 60" width="320" height="60"><path d="M4 22 L56 14 L56 46 L4 38 Z" fill="#f2a9b8" stroke="#b5697a"/><rect x="56" y="14" width="64" height="32" rx="4" fill="#3b5ea8"/><rect x="120" y="17" width="190" height="26" rx="10" fill="#e9dfc4" stroke="#8a7650"/></svg>
+        <svg class="pen-g g-stamp" viewBox="0 0 320 60" width="320" height="60"><rect x="4" y="12" width="44" height="36" rx="5" fill="#7a2a24"/><rect x="48" y="20" width="26" height="20" fill="#3a2a22"/><rect x="74" y="22" width="190" height="16" rx="8" fill="#8a5a3a"/><circle cx="278" cy="30" r="24" fill="#a9442f" stroke="#5a1f18" stroke-width="2"/></svg>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="js/main.js"></script>
+<noscript><p style="color:#fff;padding:2rem">The Extra Room needs JavaScript.</p></noscript>
+</body>
+</html>

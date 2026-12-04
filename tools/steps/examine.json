@@ -1,0 +1,18 @@
+[
+  { "eval": "localStorage.setItem('extraRoom.prologueSeen','1')" },
+  { "key": "Enter" },
+  { "wait": 1000 },
+  { "eval": "document.querySelector('[data-id=new]').click()" },
+  { "wait": 3500 },
+  { "eval": "new Promise((res) => { const t0 = Date.now(); const tick = () => { const b = document.querySelector('.cs-close'); if (b) { b.click(); res(true); } else if (Date.now() - t0 > 20000) res(false); else setTimeout(tick, 200); }; tick(); })" },
+  { "eval": "(async () => { const g = window.__game.game, cam = window.__game.renderer.camera; const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const level = g.level; const room = level.floors[0].rooms.find((r) => r.id === 'l1_lounge'); const photo = room.interactables.find((i) => i.type === 'photo'); const spot = { x: photo.position.x + 1.1, z: photo.position.z - 1.1 }; g.controls.state.locked = true; for (let i = 0; i < 72; i++) { for (const pitch of [-0.35, -0.5, -0.2]) { cam.position.set(spot.x, 1.65, spot.z); g.controls.setHeading(i * Math.PI / 36, pitch); await frame(); const p = document.getElementById('fp-prompt'); if (p && !p.classList.contains('hidden') && p.textContent) return { yaw: i * 5, pitch, prompt: p.textContent }; } } return 'no target'; })()" },
+  { "shot": "examine-target" },
+  { "key": "E" },
+  { "wait": 1200 },
+  { "expect": "!document.getElementById('ex-view').classList.contains('hidden')" },
+  { "expect": "!!document.querySelector('#ex-view .inspect-stage, #ex-view .ex-photo')" },
+  { "shot": "examine-open" },
+  { "key": "Escape" },
+  { "wait": 300 },
+  { "expect": "document.getElementById('ex-view').classList.contains('hidden')" }
+]

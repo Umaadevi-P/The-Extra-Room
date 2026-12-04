@@ -1,0 +1,3 @@
+[
+  { "eval": "(async () => { const BG = await import('/js/engine/buildingGeometry.js'); const R = await import('/js/levelRegistry.js'); const out = []; for (const L of R.LEVELS) for (const f of L.floors) { const g = BG.buildFloor(L, f.floorIndex); let meshes = 0, tris = 0; g.traverse((o) => { if (o.isMesh && o.visible) { meshes++; const gg = o.geometry; tris += (gg.index ? gg.index.count : gg.attributes.position ? gg.attributes.position.count : 0) / 3; } }); out.push(`L${L.id}F${f.floorIndex}: ${meshes} meshes, ${Math.round(tris / 1000)}k tris`); BG.disposeFloor(g); } return out.join(' | '); })()" }
+]

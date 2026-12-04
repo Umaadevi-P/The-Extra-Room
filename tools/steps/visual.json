@@ -1,0 +1,13 @@
+[
+  { "eval": "(async () => { const P = await import('/js/progressionManager.js'); const S = await import('/js/saveSystem.js'); const R = await import('/js/levelRegistry.js'); const s = P.createInitialState(); const L = R.getLevel(2); s.currentLevel = 2; s.currentFloor = 0; s.collectedKeys[0] = true; s.completedLevels.add(1); s.playerPos = { ...L.startPosition, y: 0 }; s.completedObjectives.add('briefed:2'); localStorage.setItem('extraRoom.prologueSeen', '1'); return S.save(s); })()" },
+  { "eval": "location.reload()" },
+  { "eval": "new Promise((res) => { const t0 = Date.now(); const tick = () => { if (document.querySelector('.fp-home')) res(true); else if (Date.now() - t0 > 20000) res(false); else setTimeout(tick, 200); }; tick(); })" },
+  { "wait": 1500 },
+  { "key": "Enter" },
+  { "eval": "new Promise((res) => { const t0 = Date.now(); const tick = () => { const b = document.querySelector('[data-id=continue]'); if (b) { b.click(); res(true); } else if (Date.now() - t0 > 15000) res(false); else setTimeout(tick, 200); }; tick(); })" },
+  { "wait": 4000 },
+  { "eval": "(() => { const g = window.__game.game; const fl = g.level.floors[0]; const it = fl.rooms.flatMap((r) => r.interactables.map((i) => ({ i, r }))).find((x) => x.i.type === 'character'); if (!it) return 'no person'; const b = it.r.bounds; const cam = window.__game.renderer.camera; const p = it.i.position; const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2; const dx = cx - p.x, dz = cz - p.z, d = Math.hypot(dx, dz) || 1; cam.position.set(p.x + dx / d * 2.4, 1.65, p.z + dz / d * 2.4); g.controls.setHeading(Math.atan2(dx, dz), -0.08); return [it.i.dialogueId, window.__game.renderer.hasPost()]; })()" },
+  { "wait": 1500 },
+  { "shot": "visual-person" },
+  { "eval": "new Promise((res) => { const r = window.__game.renderer; const out = []; let n = 0; const off = r.onFrame(() => { out.push(r.lastDrawCalls()); if (++n > 90) { off(); res({ max: Math.max(...out), min: Math.min(...out), samples: out.filter((_, i) => i % 9 === 0) }); } }); })" }
+]

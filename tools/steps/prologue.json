@@ -1,0 +1,19 @@
+[
+  { "key": "Enter" },
+  { "wait": 1000 },
+  { "eval": "localStorage.removeItem('extraRoom.prologueSeen'); document.querySelector('[data-id=new]').click()" },
+  { "wait": 4000 },
+  { "shot": "prologue-1-census" },
+  { "wait": 15000 },
+  { "shot": "prologue-2-plan" },
+  { "wait": 13000 },
+  { "shot": "prologue-3-night" },
+  { "wait": 14000 },
+  { "shot": "prologue-4-wake" },
+  { "wait": 10000 },
+  { "expect": "!document.getElementById('fp-prologue')" },
+  { "expect": "!!window.__game && !!window.__game.game" },
+  { "expect": "localStorage.getItem('extraRoom.prologueSeen') === '1'" },
+  { "wait": 1500 },
+  { "shot": "after-prologue" }
+]

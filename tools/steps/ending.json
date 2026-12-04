@@ -1,0 +1,14 @@
+[
+  { "eval": "(async () => { const E = await import('/js/ending.js'); const P = await import('/js/progressionManager.js'); let s = P.createInitialState(); s = P.addPlayTime(s, 7420); s.collectedKeys = [true, true, true, true, true]; s.completedObjectives.add('memory:l1_card'); window.__end = E.showEndingScreen({ state: s, onTitle: () => { window.__endChoice = 'title'; } }); return true; })()" },
+  { "wait": 4000 },
+  { "shot": "ending-room" },
+  { "wait": 10000 },
+  { "shot": "ending-letgo" },
+  { "wait": 13000 },
+  { "shot": "ending-out" },
+  { "eval": "window.__end.skipFilm()" },
+  { "wait": 1500 },
+  { "expect": "!!document.querySelector('.end-stats')" },
+  { "shot": "ending-credits" },
+  { "eval": "document.querySelector('[data-option=title]').click(); window.__endChoice" }
+]

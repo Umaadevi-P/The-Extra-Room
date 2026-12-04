@@ -1,0 +1,17 @@
+[
+  { "eval": "localStorage.setItem('extraRoom.prologueSeen','1')" },
+  { "eval": "new Promise((res) => { const t0 = Date.now(); const tick = () => { if (document.querySelector('.fp-home')) res(true); else if (Date.now() - t0 > 20000) res(false); else setTimeout(tick, 200); }; tick(); })" },
+  { "wait": 1200 },
+  { "key": "Enter" },
+  { "eval": "new Promise((res) => { const t0 = Date.now(); const tick = () => { const b = document.querySelector('[data-id=new]'); if (b) { b.click(); res(true); } else if (Date.now() - t0 > 15000) res(false); else setTimeout(tick, 200); }; tick(); })" },
+  { "wait": 3500 },
+  { "expect": "!!document.getElementById('fp-arrival')" },
+  { "shot": "arrival-card" },
+  { "wait": 4500 },
+  { "expect": "!document.getElementById('cs-view').classList.contains('hidden')" },
+  { "key": "Enter" },
+  { "wait": 1500 },
+  { "shot": "hud-after-brief" },
+  { "wait": 8000 },
+  { "shot": "hud-settled" }
+]

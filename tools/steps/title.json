@@ -1,0 +1,15 @@
+[
+  { "wait": 1500 },
+  { "shot": "title-splash" },
+  { "key": "Enter" },
+  { "wait": 2200 },
+  { "expect": "!!document.querySelector('.fp-menu-btn')" },
+  { "shot": "title-home" },
+  { "eval": "document.querySelector('[data-id=settings]').click()" },
+  { "wait": 700 },
+  { "shot": "title-settings" },
+  { "key": "Escape" },
+  { "eval": "document.querySelector('[data-id=credits]').click()" },
+  { "wait": 700 },
+  { "shot": "title-credits" }
+]
